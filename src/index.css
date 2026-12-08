@@ -1,0 +1,323 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens — spec §2. Four themes switch via [data-theme];
+   every glow, gradient and border reads these variables.
+   ============================================================ */
+:root,
+[data-theme='emerald'] {
+  --bg-rgb: 2 8 5; /* #020805 */
+  --bg2-rgb: 4 18 10; /* #04120A */
+  --accent-rgb: 16 240 122; /* #10F07A */
+  --accent2-rgb: 198 241 53; /* #C6F135 */
+  --text-rgb: 255 255 255;
+  --muted-rgb: 159 179 168; /* #9FB3A8 */
+}
+
+[data-theme='cyan'] {
+  --bg-rgb: 2 6 10;
+  --bg2-rgb: 4 14 22;
+  --accent-rgb: 34 211 238; /* #22D3EE */
+  --accent2-rgb: 103 232 249;
+  --text-rgb: 255 255 255;
+  --muted-rgb: 155 175 190;
+}
+
+[data-theme='violet'] {
+  --bg-rgb: 6 3 12;
+  --bg2-rgb: 12 6 24;
+  --accent-rgb: 139 92 246; /* #8B5CF6 */
+  --accent2-rgb: 196 181 253;
+  --text-rgb: 255 255 255;
+  --muted-rgb: 172 163 195;
+}
+
+[data-theme='amber'] {
+  --bg-rgb: 10 6 2;
+  --bg2-rgb: 20 12 3;
+  --accent-rgb: 245 158 11; /* #F59E0B */
+  --accent2-rgb: 252 211 77;
+  --text-rgb: 255 255 255;
+  --muted-rgb: 190 175 152;
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto; /* Lenis owns smoothing */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: rgb(var(--bg-rgb));
+    color: rgb(var(--text-rgb));
+    font-family: Inter, system-ui, sans-serif;
+    line-height: 1.65;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Film-grain overlay — spec §2 (SVG turbulence, 4% opacity). */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: rgb(var(--accent-rgb) / 0.85);
+    color: rgb(var(--bg-rgb));
+  }
+
+  /* Themed scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg-rgb));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--accent-rgb) / 0.35);
+    border-radius: 8px;
+    border: 2px solid rgb(var(--bg-rgb));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--accent-rgb) / 0.6);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent-rgb));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgb(255 255 255 / 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgb(var(--accent-rgb) / 0.15);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+
+  /* Animated conic-gradient border for featured cards. */
+  .conic-border {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(rgb(var(--bg2-rgb) / 0.92), rgb(var(--bg2-rgb) / 0.92)) padding-box,
+      conic-gradient(
+          from var(--angle),
+          rgb(var(--accent-rgb) / 0.15),
+          rgb(var(--accent-rgb) / 0.9),
+          rgb(var(--accent2-rgb) / 0.9),
+          rgb(var(--accent-rgb) / 0.15)
+        )
+        border-box;
+    animation: conic-spin 6s linear infinite;
+  }
+
+  @keyframes conic-spin {
+    to {
+      --angle: 360deg;
+    }
+  }
+
+  /* Cursor-following spotlight (vars set from JS, transform/opacity only). */
+  .spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(var(--accent-rgb) / 0.12),
+      transparent 65%
+    );
+  }
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
+  .text-gradient {
+    background: linear-gradient(92deg, rgb(var(--accent-rgb)), rgb(var(--accent2-rgb)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hud-label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgb(var(--muted-rgb));
+  }
+
+  /* Giant outline display text (spec §5.1) — stroke only, transparent fill. */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(var(--accent-rgb) / 0.35);
+  }
+
+  /* Gradient fill that sweeps through the giant word, then shimmers. */
+  .giant-fill {
+    background-image: linear-gradient(
+      100deg,
+      rgb(var(--accent-rgb) / 0.28),
+      rgb(var(--accent2-rgb) / 0.28),
+      rgb(var(--accent-rgb) / 0.28)
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: giant-shimmer 6s ease-in-out infinite alternate;
+  }
+  @keyframes giant-shimmer {
+    from {
+      background-position: 0% 50%;
+    }
+    to {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Typewriter caret (spec §5.1). */
+  .caret-blink {
+    animation: caret-blink 1.05s steps(1) infinite;
+  }
+  @keyframes caret-blink {
+    0%,
+    55% {
+      opacity: 1;
+    }
+    56%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Scroll indicator line (spec §5.1). */
+  .scroll-line {
+    animation: scroll-line 2.2s ease-in-out infinite;
+    transform-origin: top;
+  }
+  @keyframes scroll-line {
+    0% {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+    35% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleY(1) translateY(14px);
+      opacity: 0;
+    }
+  }
+
+  /* Tech-stack marquees (spec §5.9): translateX loop, pause on hover. */
+  .marquee-track {
+    animation: marquee-x 34s linear infinite;
+    will-change: transform;
+  }
+  .marquee-reverse {
+    animation-direction: reverse;
+  }
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee-x {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Perspective grid floor (spec §3.8b) — CSS 3D, fades toward the horizon. */
+  .grid-floor {
+    background-image:
+      linear-gradient(rgb(var(--accent-rgb) / 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--accent-rgb) / 0.16) 1px, transparent 1px);
+    background-size: 56px 56px;
+    transform: perspective(520px) rotateX(62deg) scale(1.6);
+    transform-origin: bottom;
+    mask-image: linear-gradient(to top, black 30%, transparent 92%);
+    -webkit-mask-image: linear-gradient(to top, black 30%, transparent 92%);
+    opacity: 0.5;
+  }
+}
+
+/* Custom cursor: hide the native cursor except in text fields (spec §3.3). */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select,
+html.has-custom-cursor [contenteditable='true'] {
+  cursor: text !important;
+}
+
+@layer utilities {
+  /* Hide scrollbars on intentional carousels / diagram strips (Phase 5). */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .min-h-screen-svh {
+    min-height: 100svh;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .mb-safe {
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* View-Transition theme reveal — JS animates the clip-path. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Reduced motion: kill CSS animation/transition loops (spec §7). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .conic-border {
+    animation: none;
+  }
+}
