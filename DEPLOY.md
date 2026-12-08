@@ -43,11 +43,12 @@ Never commit real values — `.env*` is git-ignored except `.env.example`.
 
 ## Post-deploy checklist
 
-1. **Real domain:** replace the placeholder `seo.url`
-   (`https://hamidraza.vercel.app`) in `src/data/profile.ts` **and** the
-   matching absolute URLs in `index.html` (canonical, `og:url`,
-   `og:image`, JSON-LD), `public/robots.txt` and `public/sitemap.xml`
-   with the production domain, then redeploy.
+1. **Real domain:** ✅ Done 2026-12-08 — production domain is
+   `https://ai-portfolio-2026-two.vercel.app`; `seo.url` in
+   `src/data/profile.ts`, the absolute URLs in `index.html` (canonical,
+   `og:url`, `og:image`, JSON-LD), `public/robots.txt` and
+   `public/sitemap.xml` all point to it. Repeat this step if a custom
+   domain is added later.
 2. **Chat:** ask the assistant a question — the "Offline demo mode"
    badge should disappear once `LLM_API_KEY` is set. Ask something
    off-topic; it must politely refuse.

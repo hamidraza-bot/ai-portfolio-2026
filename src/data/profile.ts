@@ -872,7 +872,7 @@ export const profile: Profile = {
     description:
       'Hamid Raza builds AI lead-capture agents, RAG chatbots and n8n automations that reply in seconds and never lose a lead. AI Automation Engineer, LLM Developer, Sahiwal, Punjab, Pakistan.',
     // TODO Hamid: replace with your final production domain after Vercel deploy.
-    url: 'https://hamidraza.vercel.app',
+    url: 'https://ai-portfolio-2026-two.vercel.app',
   },
   heroGreeting: 'Hi, I am',
   heroGiantWord: 'PORTFOLIO',

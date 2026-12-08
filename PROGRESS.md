@@ -49,7 +49,7 @@ were both re-scraped live the same morning and every detail reconciled into
 3. **Two LinkedIn Featured links look broken:** `n8n-automation-templates` and `aria-ai-voice-receptionist` do not exist on GitHub (live repos: `n8n-ai-automation-templates`, `Ai-lead-bot`). Stored verbatim in `featured[]`; Hamid to fix the links on LinkedIn.
 4. **lucide-react v1.88 removed brand icons** (`Github`/`Linkedin`/`Instagram`/`Code2`/`FileCode2`/`Link2` not exported — verified by grep). Social links render as text labels; `profile.ts` icon names use verified exports only (`CodeXml`, `SquareCode`, `Network`, `Cpu`…), mapped in `src/lib/icons.ts`.
 5. Hero is a Phase 1 shell by design — no photo, WebGL or video yet (Phases 2–3). Hamid's suit portrait (768×802) is on file; hero needs a transparent cutout (`/public/images/profile.png`, ~1200×1600) in Phase 3.
-6. `seo.url` is the placeholder `https://hamidraza.vercel.app` — replace with the real domain at deploy (Phase 8).
+6. `seo.url` placeholder replaced 2026-12-08 with the live production domain `https://ai-portfolio-2026-two.vercel.app` (also index.html canonical/OG/JSON-LD, robots.txt, sitemap.xml).
 7. Testimonials are honest org-level placeholders — LinkedIn Recommendations section is present but empty (verified 2026-12-08).
 8. OG image (`/public/og-image.png`) and `cv.pdf` not created yet — Phase 8. OG meta points to the future path; Download CV links to `/cv.pdf` and will 404 until then.
 9. GitHub README still says "112-node workflow" for the AI Lead Agent and does not mention ai-support-agent-rag — portfolio keeps the verified 180 nodes / 5 workflows framing.
@@ -369,3 +369,11 @@ New: `api/{_shared,chat,contact}.ts`, `DEPLOY.md`, `public/{og-image.png,cv.pdf,
 ### Project status summary
 
 All 8 phases processed: Phases 1–3, 5–8 complete and verified; Phase 4 blocked and carried as placeholders (see its entry above). The site is deploy-ready: production build green, API functions tested, SEO/media assets generated, deploy runbook in `DEPLOY.md`. Remaining Hamid actions: deploy to Vercel, add `LLM_API_KEY` + one email provider key, replace the placeholder domain, run Lighthouse + browser QA, and decide how Phase 4 gets filled.
+
+## Deployment — LIVE 2026-12-08
+
+- **Production URL:** https://ai-portfolio-2026-two.vercel.app (verified HTTP 200, correct title, og-image + cv.pdf 200)
+- **GitHub repo:** https://github.com/hamidraza-bot/ai-portfolio-2026 (public) — 99 text files via snapshot push (commit a849180d), 23 binary assets via web upload (3 commits)
+- **Vercel:** project `ai-portfolio-2026`, team hamidgujjar0017-2744s-projects; Vite preset, root ./, `npm run build` → `dist`; first production deploy Ready in 35s (2026-12-08 ~07:47 PKT)
+- Placeholder domain replaced with the production domain in profile.ts, index.html, robots.txt, sitemap.xml (redeploy via push)
+- **Still pending (Hamid):** env keys in Vercel settings (`LLM_API_KEY` + one email provider: Resend `RESEND_API_KEY`+`CONTACT_TO_EMAIL`/`CONTACT_FROM_EMAIL` or `WEB3FORMS_KEY`) — until then chat runs the offline engine with badge and the contact form uses the honest error + mailto path; Lighthouse run; full browser QA on the live URL; Phase 4 direction
