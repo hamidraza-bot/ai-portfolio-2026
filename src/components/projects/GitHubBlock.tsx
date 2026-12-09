@@ -40,6 +40,26 @@ function buildWeeks(days: ContributionDay[]): (ContributionDay | null)[][] {
   return weeks.slice(-53)
 }
 
+/** Strip markdown syntax some repo descriptions carry (e.g. "## 🚀 Day 5 — …"). */
+function cleanDescription(raw: string): string {
+  return raw
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[#>*_`~]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function repoDescription(repo: LiveRepo): string {
+  const live = repo.description?.trim() ?? ''
+  const looksMarkdown = /(^|\s)#{1,6}\s/.test(live) || live.includes('**')
+  if (!live || looksMarkdown) {
+    const snapshot = profile.github.repos.find((r) => r.name === repo.name)?.desc
+    if (snapshot) return snapshot
+  }
+  const cleaned = cleanDescription(live)
+  return cleaned.length >= 12 ? cleaned : 'Open-source build — see the repo for details.'
+}
+
 function RepoCard({ repo }: { repo: LiveRepo }) {
   return (
     <a
@@ -61,7 +81,7 @@ function RepoCard({ repo }: { repo: LiveRepo }) {
           />
         </span>
         <span className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">
-          {repo.description || 'Open-source build — see the repo for details.'}
+          {repoDescription(repo)}
         </span>
         <span className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] uppercase tracking-widest text-muted">
           <span className="inline-flex items-center gap-1.5">

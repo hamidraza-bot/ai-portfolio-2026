@@ -70,7 +70,10 @@ export default function App() {
           <TechStackSection />
           <ContactSection />
         </main>
-        <SiteFooter />
+        {/* Bottom clearance so the mobile dock never covers footer content. */}
+        <div className="pb-24 md:pb-0">
+          <SiteFooter />
+        </div>
         <Hud />
         <ScrollProgress />
         <SectionDots />

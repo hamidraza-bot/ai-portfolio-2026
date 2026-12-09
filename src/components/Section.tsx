@@ -34,7 +34,7 @@ export function Section({
 }: SectionProps) {
   const headingId = `${id}-heading`
   return (
-    <section id={id} aria-labelledby={title ? headingId : undefined} className={cn('relative', className)}>
+    <section id={id} aria-labelledby={title ? headingId : undefined} className={cn('relative scroll-mt-24 md:scroll-mt-28', className)}>
       <div className="mx-auto w-full max-w-rail px-5 py-20 sm:px-8 md:px-12 md:py-28">
         {lightBar ? <LightBar /> : null}
         <div className="flex items-center gap-4" aria-hidden="true">
