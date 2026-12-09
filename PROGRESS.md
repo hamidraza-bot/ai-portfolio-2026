@@ -400,3 +400,12 @@ Bundle checks: zero "Phase 4" label text in dist; "20 public repos" ×2 and "79 
 - Also shipping the pending 2026-12-08 QA fixes in the same push: Heading reveal trigger fix, developer labels removed, GitHubBlock live-total preference, profile counts 20 repos / 79 contributions.
 - Google Search Console: URL-prefix property for https://ai-portfolio-2026-two.vercel.app, HTML-tag verification, sitemap submission and homepage indexing request (details below once verified).
 - Honest limits: indexing and ranking take days to weeks; first-page for competitive terms is not guaranteed by any setting. Controllable levers maxed: technical SEO, structured data, sitemap, indexing request, backlinks from GitHub/LinkedIn profiles (next step, needs Hamid's go-ahead for LinkedIn edit/post).
+
+### Search Console results — 2026-12-09 19:13–19:28 PKT
+
+- **Ownership verified** in Google Search Console (URL-prefix property, HTML-tag method; meta tag stays in index.html permanently).
+- Sitemap submitted; Google initially reported "Couldn't fetch" — sitemap verified valid locally (XML parses, application/xml, HTTP 200) and Bing fetched it fine, so this is a new-property transient; Google re-reads periodically. Re-check with tomorrow's indexing retry.
+- URL Inspection live test PASSED: "Page can be indexed", fetch successful, robots allowed, canonical correct, crawled as Googlebot smartphone. One structured-data warning: ProfilePage missing `mainEntity` — fixed same day (mainEntity → #person) and pushed.
+- "Request indexing" blocked by Google's daily quota ("Quota Exceeded… try again tomorrow") — retry scheduled 2026-12-10.
+- **Bing Webmaster Tools:** site imported from Search Console successfully (processing, check in 48h) — covers Bing + AI-search surfaces that use Bing's index.
+- Backlinks added: GitHub profile Website field → portfolio (replaced LinkedIn URL; LinkedIn badge remains in profile README); profile README gained Portfolio badge + "Let's Work Together" portfolio line; outdated "112-node" corrected to verified 180 nodes / 5 workflows and 60-second claims reframed as design targets.
