@@ -219,8 +219,9 @@ export function GitHubBlock() {
           </a>
         </div>
         <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
-          {profile.github.publicRepos} public repos · {profile.github.contributionsLastYear}{' '}
-          contributions last year · {profile.github.pinned.length} pinned ·{' '}
+          {profile.github.publicRepos} public repos ·{' '}
+          {contributions?.total ?? profile.github.contributionsLastYear} contributions last
+          year · {profile.github.pinned.length} pinned ·{' '}
           {profile.github.achievements.join(' · ')}
         </p>
       </Reveal>

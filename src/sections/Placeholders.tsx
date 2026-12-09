@@ -11,14 +11,6 @@ import { Section } from '../components/Section'
  * builds in their own files.
  */
 
-function PhaseNote({ text }: { text: string }) {
-  return (
-    <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-accent/80">
-      {text}
-    </p>
-  )
-}
-
 export function AboutSection() {
   return (
     <Section
@@ -89,7 +81,6 @@ export function AboutSection() {
           </GlassCard>
         </Reveal>
       </div>
-      <PhaseNote text="Full build — Phase 4 · Orbiting-ring photo + scroll-linked statement" />
     </Section>
   )
 }
@@ -147,7 +138,6 @@ export function SkillsSection() {
           ))}
         </ul>
       </Reveal>
-      <PhaseNote text="Full build — Phase 4 · Bento grid + interactive neural visualizer" />
     </Section>
   )
 }
@@ -181,7 +171,6 @@ export function ServicesSection() {
           )
         })}
       </div>
-      <PhaseNote text="Full build — Phase 4 · Expanding cards + mobile stacked deck" />
     </Section>
   )
 }

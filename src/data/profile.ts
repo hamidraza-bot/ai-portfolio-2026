@@ -339,7 +339,7 @@ export const profile: Profile = {
   },
   // Hero row uses the first 3; all four are honest, dated Dec 2026.
   stats: [
-    { value: 19, suffix: '', label: 'Public GitHub Repos' },
+    { value: 20, suffix: '', label: 'Public GitHub Repos' },
     { value: 7, suffix: '', label: 'n8n Workflow Templates' },
     { value: 1545, suffix: '+', label: 'LinkedIn Followers' },
     { value: 45, suffix: '/45', label: 'Tests Passing' },
@@ -866,7 +866,7 @@ export const profile: Profile = {
     { name: 'Google Sheets', icon: 'Sheet' },
   ],
   chatContext:
-    'Hamid Raza is an AI Automation Engineer based in Sahiwal, Punjab, Pakistan (PKT), at TXON Group Pvt. Ltd., available for work and replies within the hour. LinkedIn: 1,545 followers, 500+ connections. GitHub: hamidraza-bot, 19 public repos. Headline: AI Automation Engineer | AI & ML Developer | Python, Machine Learning, LLMs, RAG, Agentic AI, Prompt Engineering | n8n, AI Agents, Chatbots | SaaS & Full Stack Web Developer. Skills (21, LinkedIn): Computer Science, C++, Python, Artificial Intelligence (AI), Machine Learning, Vibe Coding, Prompt Engineering, Agentic AI Development, AI Design Assistants, ai automation, Model Context Protocol (MCP), Retrieval-Augmented Generation (RAG), Large Language Models (LLM), AI for Research, AI for Compliance Workflows, JSON, Java, AI-Driven Content, Web Development, n8n. What he builds: AI Lead Qualification & Booking Agents; AI Chatbots & RAG Assistants; 24/7 AI Voice Receptionists; n8n, Make & Zapier Automations; AI-Powered Websites & LLM Integrations. Services overview (his LinkedIn wording): "I build AI automation systems for service businesses: lead qualification agents that reply in 60 seconds, AI chatbots and RAG assistants, voice receptionists, and n8n/Make/Zapier workflows connecting your CRM, sheets and messaging tools. Message me for a free automation audit." Starting prices: n8n AI Automation from $75 (2-day delivery), AI Agents/RAG/Voice from $120, Make & Zapier from $80, AI Website + Chatbot from $100, AI Lead Qualification & Booking System Starter $490 + $149/mo, plus LinkedIn Services: Custom Software Development, SaaS Development, Web Development (contact for pricing, remote or in person in Sahiwal). Products: (1) AI Customer Support Agent (RAG) — 344 nodes, 104-case evaluation suite, live demo ai-support-agent-mocha.vercel.app. (2) AI Lead Qualification & Booking Agent — 180 nodes, 5 workflows, validated on 20 simulated leads; under-60-second replies are a DESIGN TARGET, not a measured result (the "reply in 60 seconds" line above is his marketing positioning, not a measured claim). (3) 7 n8n templates. (4) Aria voice receptionist for local services. (5) CodeAlpha Python projects, 45/45 tests passing. (6) HVAC website + chatbot demo. Experience (LinkedIn order): AI Intern TXON (Nov 2026–present; Text Summarizer, Document Q&A RAG, Chatbot with Memory, Image Caption Generator), AI Automation Certified n8n Freelance (Aug 2026–present; Fiverr hamidraza462, Upwork $20/hr), CS Student Riphah (Oct 2025–present), Python Intern CodeAlpha (Nov–Dec 2026). Education: Riphah BS CS Oct 2025–Oct 2029 Grade A; Aspire College HS Diploma CS Aug 2022–Aug 2024 Grade A+. Certifications: AWS Fundamentals of ML & AI (AWS, Aug 2026), Claude Code 101 (Anthropic, Nov 2026), AI Fluency for Students (Anthropic, Aug 2026), n8n (Analytics Vidhya, Aug 2026). Tech: n8n, OpenAI, Claude, Gemini, Groq, LangChain, Python, C++, Java, JavaScript, TypeScript, React, Next.js, Node.js, REST APIs, HubSpot, WhatsApp API, Google Workspace, MySQL, Supabase/pgvector, Hugging Face, Streamlit. GitHub: 19 public repos, 66 contributions in the last year, 6 pinned repos (1-way-heating-air, Ai-Engineer-Portfolio, Ai-lead-bot, ai-lead-qualification-agent, n8n-ai-automation-templates, CodeAlpha_Python-Internship), achievements Pull Shark x2 and YOLO, joined Aug 2026. Open to: Software Engineer, AI Engineer, Machine Learning Engineer roles plus freelance. Languages: English fluent, Urdu native. Recent LinkedIn posts: AI Customer Support Agent launch (8 Dec 2026), CodeAlpha completion (4 Dec 2026), Fiverr gig upgrade (2 Dec 2026), AI Lead Agent open-source launch (2 Dec 2026). Hire via fiverr.com/hamidraza462, Upwork ($20/hr), or email hamidgujjar.0017@gmail.com. Honest limits: products validated in simulation/evaluation; live n8n test at client setup; no LinkedIn recommendations yet. Never invent client results or guarantees.',
+    'Hamid Raza is an AI Automation Engineer based in Sahiwal, Punjab, Pakistan (PKT), at TXON Group Pvt. Ltd., available for work and replies within the hour. LinkedIn: 1,545 followers, 500+ connections. GitHub: hamidraza-bot, 20 public repos. Headline: AI Automation Engineer | AI & ML Developer | Python, Machine Learning, LLMs, RAG, Agentic AI, Prompt Engineering | n8n, AI Agents, Chatbots | SaaS & Full Stack Web Developer. Skills (21, LinkedIn): Computer Science, C++, Python, Artificial Intelligence (AI), Machine Learning, Vibe Coding, Prompt Engineering, Agentic AI Development, AI Design Assistants, ai automation, Model Context Protocol (MCP), Retrieval-Augmented Generation (RAG), Large Language Models (LLM), AI for Research, AI for Compliance Workflows, JSON, Java, AI-Driven Content, Web Development, n8n. What he builds: AI Lead Qualification & Booking Agents; AI Chatbots & RAG Assistants; 24/7 AI Voice Receptionists; n8n, Make & Zapier Automations; AI-Powered Websites & LLM Integrations. Services overview (his LinkedIn wording): "I build AI automation systems for service businesses: lead qualification agents that reply in 60 seconds, AI chatbots and RAG assistants, voice receptionists, and n8n/Make/Zapier workflows connecting your CRM, sheets and messaging tools. Message me for a free automation audit." Starting prices: n8n AI Automation from $75 (2-day delivery), AI Agents/RAG/Voice from $120, Make & Zapier from $80, AI Website + Chatbot from $100, AI Lead Qualification & Booking System Starter $490 + $149/mo, plus LinkedIn Services: Custom Software Development, SaaS Development, Web Development (contact for pricing, remote or in person in Sahiwal). Products: (1) AI Customer Support Agent (RAG) — 344 nodes, 104-case evaluation suite, live demo ai-support-agent-mocha.vercel.app. (2) AI Lead Qualification & Booking Agent — 180 nodes, 5 workflows, validated on 20 simulated leads; under-60-second replies are a DESIGN TARGET, not a measured result (the "reply in 60 seconds" line above is his marketing positioning, not a measured claim). (3) 7 n8n templates. (4) Aria voice receptionist for local services. (5) CodeAlpha Python projects, 45/45 tests passing. (6) HVAC website + chatbot demo. Experience (LinkedIn order): AI Intern TXON (Nov 2026–present; Text Summarizer, Document Q&A RAG, Chatbot with Memory, Image Caption Generator), AI Automation Certified n8n Freelance (Aug 2026–present; Fiverr hamidraza462, Upwork $20/hr), CS Student Riphah (Oct 2025–present), Python Intern CodeAlpha (Nov–Dec 2026). Education: Riphah BS CS Oct 2025–Oct 2029 Grade A; Aspire College HS Diploma CS Aug 2022–Aug 2024 Grade A+. Certifications: AWS Fundamentals of ML & AI (AWS, Aug 2026), Claude Code 101 (Anthropic, Nov 2026), AI Fluency for Students (Anthropic, Aug 2026), n8n (Analytics Vidhya, Aug 2026). Tech: n8n, OpenAI, Claude, Gemini, Groq, LangChain, Python, C++, Java, JavaScript, TypeScript, React, Next.js, Node.js, REST APIs, HubSpot, WhatsApp API, Google Workspace, MySQL, Supabase/pgvector, Hugging Face, Streamlit. GitHub: 20 public repos, 79 contributions in the last year, 6 pinned repos (1-way-heating-air, Ai-Engineer-Portfolio, Ai-lead-bot, ai-lead-qualification-agent, n8n-ai-automation-templates, CodeAlpha_Python-Internship), achievements Pull Shark x2 and YOLO, joined Aug 2026. Open to: Software Engineer, AI Engineer, Machine Learning Engineer roles plus freelance. Languages: English fluent, Urdu native. Recent LinkedIn posts: AI Customer Support Agent launch (8 Dec 2026), CodeAlpha completion (4 Dec 2026), Fiverr gig upgrade (2 Dec 2026), AI Lead Agent open-source launch (2 Dec 2026). Hire via fiverr.com/hamidraza462, Upwork ($20/hr), or email hamidgujjar.0017@gmail.com. Honest limits: products validated in simulation/evaluation; live n8n test at client setup; no LinkedIn recommendations yet. Never invent client results or guarantees.',
   seo: {
     title: 'Hamid Raza — AI Automation Engineer | AI Agents, RAG & n8n',
     description:
@@ -989,13 +989,16 @@ export const profile: Profile = {
   ],
   // Fresh live GitHub scrape 2026-12-08 (profile + API): 19 public repos,
   // 66 contributions in the last year, 0 followers/following, joined 2026-08-05.
+  // Updated 2026-12-08 after deploy QA: 20 public repos (ai-portfolio-2026
+  // created after the scrape) and 79 contributions per the live heatmap API;
+  // the header prefers the live total when the heatmap loads.
   github: {
     followers: 0,
     following: 0,
-    publicRepos: 19,
+    publicRepos: 20,
     createdAt: '2026-08-05',
     website: 'https://www.linkedin.com/in/hamid-raza-b4338938a',
-    contributionsLastYear: 66,
+    contributionsLastYear: 79,
     achievements: ['Pull Shark x2', 'YOLO'],
     pinned: [
       '1-way-heating-air',
@@ -1006,6 +1009,17 @@ export const profile: Profile = {
       'CodeAlpha_Python-Internship',
     ],
     repos: [
+      {
+        name: 'ai-portfolio-2026',
+        desc: 'Cinematic AI & ML portfolio: Vite + React + TypeScript, WebGL neural field, in-browser ML playground, live GitHub block, serverless AI chat and contact APIs.',
+        language: 'TypeScript',
+        stars: 0,
+        forks: 0,
+        topics: [],
+        updated: '2026-12-08',
+        url: 'https://github.com/hamidraza-bot/ai-portfolio-2026',
+        homepage: 'https://ai-portfolio-2026-two.vercel.app',
+      },
       {
         name: 'ai-support-agent-rag',
         desc: 'Production-ready AI customer support agent (RAG): cited answers from your knowledge, verified order lookup, groundedness-checked escalation, knowledge-gap learning. n8n + Supabase/pgvector, Make/Zapier versions, 104-case evaluation suite.',

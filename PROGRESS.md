@@ -377,3 +377,26 @@ All 8 phases processed: Phases 1–3, 5–8 complete and verified; Phase 4 block
 - **Vercel:** project `ai-portfolio-2026`, team hamidgujjar0017-2744s-projects; Vite preset, root ./, `npm run build` → `dist`; first production deploy Ready in 35s (2026-12-08 ~07:47 PKT)
 - Placeholder domain replaced with the production domain in profile.ts, index.html, robots.txt, sitemap.xml (redeploy via push)
 - **Still pending (Hamid):** env keys in Vercel settings (`LLM_API_KEY` + one email provider: Resend `RESEND_API_KEY`+`CONTACT_TO_EMAIL`/`CONTACT_FROM_EMAIL` or `WEB3FORMS_KEY`) — until then chat runs the offline engine with badge and the contact form uses the honest error + mailto path; Lighthouse run; full browser QA on the live URL; Phase 4 direction
+
+## Post-deploy browser QA + fixes — 2026-12-08 (proactivity research run)
+
+Live QA of https://ai-portfolio-2026-two.vercel.app ran 10:45–10:56 PKT (desktop 1920×1000, read-only, no form submission). Works: hero, projects + filters + case study, Ask My AI offline answers, contact form render + email copy, CV PDF 200, all 4 live-demo links, fast load/preloader. Mobile 390px could NOT be verified (fixed-viewport browser) and console errors were not readable — both still need a real-device/DevTools pass.
+
+**Major bug found:** every animated section H2 heading was invisible in default mode (headings present in DOM, visible only with Reduce Motion on). Root cause: `Heading.tsx` put `whileInView` on the line translated `y:110%` inside an `overflow-hidden` wrapper — IntersectionObserver clips by the wrapper, so the 0.3 threshold was never reached and the reveal never fired.
+
+**Fixes applied locally (build green, tsc clean, initial JS 177.87 KB gzip) — push pending:**
+1. `src/components/Heading.tsx` — wrapper now carries `whileInView` and propagates variants to the line; same timing/easing.
+2. `src/sections/Placeholders.tsx` — removed the three visitor-visible "Full build — Phase 4 · …" developer labels (PhaseNote component deleted); sections keep their real data-driven content.
+3. `src/components/projects/GitHubBlock.tsx` — header now prefers the live heatmap total (`contributions?.total`) over the snapshot, ending the 66-vs-79 mismatch.
+4. `src/data/profile.ts` — publicRepos 19→20 (ai-portfolio-2026 added to `repos`), contributionsLastYear 66→79, hero stat 19→20, chatContext counts updated.
+
+Bundle checks: zero "Phase 4" label text in dist; "20 public repos" ×2 and "79 contributions" present. **Next step:** push the 4 changed files to github.com/hamidraza-bot/ai-portfolio-2026 (Vercel auto-deploys), then re-verify headings on the live URL with a real mouse-wheel scroll. Phase 4 full build (orbiting-ring photo, bento + neural visualizer, expanding cards) still awaits Hamid's direction; placeholders no longer announce themselves.
+
+## SEO + Google Search Console — 2026-12-09
+
+- Hamid asked for high-rank SEO + Search Console indexing so clients find the portfolio; target: first page.
+- Pre-work audit: site not yet indexed (site: search empty); meta/OG/canonical/robots/sitemap already in place from Phase 8; gaps were: empty #root (no static content for crawlers), Person-only JSON-LD, no Search Console property, heading-visibility fix still unpushed.
+- Changes: meta description rewritten with hire intent + free-audit CTA; keywords + geo meta added; JSON-LD expanded to @graph (Person with 5-service OfferCatalog at real Fiverr starting prices, WebSite, ProfilePage, FAQPage with 5 honest Q&As — 60-second replies framed as design target); static semantic SEO fallback inside #root (React replaces it on load); sitemap lastmod 2026-12-09, weekly.
+- Also shipping the pending 2026-12-08 QA fixes in the same push: Heading reveal trigger fix, developer labels removed, GitHubBlock live-total preference, profile counts 20 repos / 79 contributions.
+- Google Search Console: URL-prefix property for https://ai-portfolio-2026-two.vercel.app, HTML-tag verification, sitemap submission and homepage indexing request (details below once verified).
+- Honest limits: indexing and ranking take days to weeks; first-page for competitive terms is not guaranteed by any setting. Controllable levers maxed: technical SEO, structured data, sitemap, indexing request, backlinks from GitHub/LinkedIn profiles (next step, needs Hamid's go-ahead for LinkedIn edit/post).

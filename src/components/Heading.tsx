@@ -15,6 +15,9 @@ interface HeadingProps {
 /**
  * Clip-reveal display heading (spec §5.1): each line sits in an
  * overflow-hidden wrapper and rises y:"110%" → 0, delay 0.4 + i*0.14, 0.7s.
+ * The wrapper (not the translated line) carries whileInView: observing the
+ * translated child never reaches the intersection threshold because the
+ * wrapper clips it, which left headings permanently hidden (QA 2026-12-08).
  * Reduced motion renders the final state statically.
  */
 export function Heading({
@@ -35,21 +38,30 @@ export function Heading({
       )}
     >
       {lines.map((line, i) => (
-        <span key={`${line.text}-${i}`} className="block overflow-hidden pb-[0.08em]">
+        <m.span
+          key={`${line.text}-${i}`}
+          className="block overflow-hidden pb-[0.08em]"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+        >
           {reducedMotion ? (
             <span className={cn('block', line.gradient && 'text-gradient')}>{line.text}</span>
           ) : (
             <m.span
               className={cn('block', line.gradient && 'text-gradient')}
-              initial={{ y: '110%' }}
-              whileInView={{ y: '0%' }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7, delay: 0.4 + i * 0.14, ease: EASE }}
+              variants={{
+                hidden: { y: '110%' },
+                show: {
+                  y: '0%',
+                  transition: { duration: 0.7, delay: 0.4 + i * 0.14, ease: EASE },
+                },
+              }}
             >
               {line.text}
             </m.span>
           )}
-        </span>
+        </m.span>
       ))}
     </h2>
   )
